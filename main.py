@@ -2,14 +2,14 @@
 
 # Merger - A program that merges audio and video files into one using ffmpeg
 
-import os, re, sys, subprocess
+import os, re, sys, subprocess, shutil
 from pathlib import Path
 
 # TODO: Create a new folder for the output files
-# print('Files will be stored in a subfolder named "merger_output" from the current folder.')
-# directory = Path.joinpath(Path.cwd(), './merger_output')
-# if not Path.exists(directory):
-#   new_folder = os.makedirs('./merger_output')
+print('Files will be stored in a subfolder named "merger_output" from the current folder.')
+directory_output = Path.joinpath(Path.cwd(), './merger_output')
+if not Path.exists(directory_output):
+  new_folder = os.makedirs('./merger_output')
 
 # TODO: Create a regular expression to find the audio and video file
 
@@ -22,6 +22,11 @@ def find_video(file_name):
     return None
   else:
     return file_name
+  
+def handle_output(video_name, output_name):
+  output = Path.joinpath(target_folder, output_name)
+  destination = Path.joinpath(directory_output, video_name)
+  shutil.move(output, destination)
 
 target_folder = Path.joinpath(Path.cwd(), './target_folder')
 files_found = os.listdir(target_folder)
@@ -52,11 +57,13 @@ for file_name in files_found:
     else:
       video_file = files_to_merge[0]
       audio_file = files_to_merge[1]
+    
+    output_name = 'merged_output.mp4'
     print(f'Merging "{video_file}" and "{audio_file}"')
-    # subprocess.run(['ffmpeg', '-i', video_file, '-i', audio_file, '-c:v', 'copy', '-map', '1:a', output_name])
+    subprocess.run(['ffmpeg', '-i', video_file, '-i', audio_file, '-c:v', 'copy', '-map', '1:a', output_name])
+    handle_output(video_file, output_name)
+
     break
-
-
 
 # TODO: Merge the files using ffmpeg and rename the output
 
