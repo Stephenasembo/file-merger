@@ -9,7 +9,7 @@ from pathlib import Path
 print('Files will be stored in a subfolder named "merger_output" from the current folder.')
 directory_output = Path.joinpath(Path.cwd(), './merger_output')
 if not Path.exists(directory_output):
-  new_folder = os.makedirs('./merger_output')
+  os.makedirs('./merger_output')
 
 def find_video(file_name):
   regex = re.compile(r"\.mp4$")
@@ -67,7 +67,7 @@ for file_name in files_found:
 def delete_folder(folder_name):
   send2trash.send2trash(folder_name)
 
-print("All files meged successfully. Would you like to send the unmerged files' folder to the trash ?")
+print("All files merged successfully. Would you like to send the unmerged files' folder to the trash ?")
 delete_prompt = input("Press y to continue and n or any other key to exit: ")
 if delete_prompt == 'y' or delete_prompt == 'Y':
   delete_folder(target_folder)
