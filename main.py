@@ -2,7 +2,7 @@
 
 # Merger - A program that merges audio and video files into one using ffmpeg
 
-import os, re, sys
+import os, re, sys, subprocess
 from pathlib import Path
 
 # TODO: Create a new folder for the output files
@@ -14,6 +14,14 @@ from pathlib import Path
 # TODO: Create a regular expression to find the audio and video file
 
 # TODO: Walk the folder and use the regex to find the desired files
+
+def find_video(file_name):
+  regex = re.compile(r"\.mp4$")
+  match = regex.search(file_name)
+  if match == None:
+    return None
+  else:
+    return file_name
 
 target_folder = Path.joinpath(Path.cwd(), './target_folder')
 files_found = os.listdir(target_folder)
@@ -32,19 +40,27 @@ for file_name in files_found:
   regex = re.compile(regex_input)
   match = regex.search(file_name)
   if not match == None:
-    print(file_name)
     files_to_merge.append(file_name)
 
   # Only merge two files at a time
   if len(files_to_merge) >= 2:
     regex_file_number += 1
-    print('buffer full')
+    is_video = find_video(files_to_merge[0])
+    if not is_video:
+      audio_file = files_to_merge[0]
+      video_file = files_to_merge[1]
+    else:
+      video_file = files_to_merge[0]
+      audio_file = files_to_merge[1]
+    print(f'Merging "{video_file}" and "{audio_file}"')
+    # subprocess.run(['ffmpeg', '-i', video_file, '-i', audio_file, '-c:v', 'copy', '-map', '1:a', output_name])
     break
 
 
-# print(f'Merging {files_to_merge[0]} and {files_to_merge[1]}')
 
 # TODO: Merge the files using ffmpeg and rename the output
+
+# merge_command = f'ffmpeg -i {video_file} -i ${audio_file} -c:v copy -map 0:v -map 1:a ${output_name}'
 
 # TODO: Move the output file into the newly created folder
 
