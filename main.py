@@ -27,6 +27,7 @@ def handle_output(video_name, output_name):
   output = Path.joinpath(target_folder, output_name)
   destination = Path.joinpath(directory_output, video_name)
   shutil.move(output, destination)
+  return destination
 
 target_folder = Path.joinpath(Path.cwd(), './target_folder')
 files_found = os.listdir(target_folder)
@@ -61,14 +62,9 @@ for file_name in files_found:
     output_name = 'merged_output.mp4'
     print(f'Merging "{video_file}" and "{audio_file}"')
     subprocess.run(['ffmpeg', '-i', video_file, '-i', audio_file, '-c:v', 'copy', '-map', '1:a', output_name])
-    handle_output(video_file, output_name)
+    merged_output = handle_output(video_file, output_name)
+    print(f'Files merged check: {merged_output}')
 
-    break
-
-# TODO: Merge the files using ffmpeg and rename the output
-
-# merge_command = f'ffmpeg -i {video_file} -i ${audio_file} -c:v copy -map 0:v -map 1:a ${output_name}'
-
-# TODO: Move the output file into the newly created folder
+    files_to_merge.clear()
 
 # TODO: Folder deletion prompt
